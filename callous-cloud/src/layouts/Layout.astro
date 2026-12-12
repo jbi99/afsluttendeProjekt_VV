@@ -1,0 +1,27 @@
+---
+import Header from "../components/Header.astro";
+---
+
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viggas Vintage</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: white;
+    font-family: Georgia, serif;
+  }
+</style>

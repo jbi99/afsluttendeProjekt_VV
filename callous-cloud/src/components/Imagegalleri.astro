@@ -1,0 +1,54 @@
+---
+const leftImage = "/imgs/galleri1VV.png";
+const rightImage = "/imgs/galleri2VV.png";
+---
+
+<section class="image-gallery" aria-label="Vintage accessories">
+  <div class="gallery-left">
+    <img src={leftImage} alt="Model med vintage kasket" loading="lazy" />
+  </div>
+
+  <div class="gallery-right">
+    <img src={rightImage} alt="Ternet vintage kasket" loading="lazy" />
+  </div>
+</section>
+
+<style>
+  .image-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12%;
+    background-color: #f7f7f7;
+    padding: 0 7% 60px 0;
+    padding-top: 20px;
+  }
+
+  .gallery-left img {
+    display: block;
+    width: 90%;
+    height: auto;
+  }
+
+  .gallery-right {
+    display: flex;
+    justify-content: center;
+  }
+
+  .gallery-right img {
+    display: block;
+    width: 75%;
+    height: auto;
+  }
+
+  @media (max-width: 700px) {
+    .image-gallery {
+      gap: 5%;
+      padding: 30px 5%;
+    }
+
+    .gallery-right img {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+const products = [
+  {
+    name: "KNIT - PURPLE W BUTTONS",
+    price: 350,
+    image: "/imgs/lillastrik.png",
+  },
+  {
+    name: "JACKET - GREY W BUTTON",
+    price: 400,
+    image: "/imgs/graajakke.png",
+  },
+  {
+    name: "PONCHO - WHITE W FRINGES",
+    price: 300,
+    image: "/imgs/ponchohvid.png",
+  },
+  {
+    name: "JACKET - GREY W BUTTONS",
+    price: 450,
+    image: "/imgs/graablazer.png",
+  },
+  {
+    name: "CARDIGAN - BLACK W BUTTON",
+    price: 200,
+    image: "/imgs/sortcardi.png",
+  },
+  {
+    name: "JEANS - BLUE DENIM WASH",
+    price: 300,
+    image: "/imgs/jeans.png",
+  },
+];
+---
+
+<section class="new-drop">
+  <h2>NEW DROP</h2>
+
+  <div class="product-grid">
+    {products.map((product) => (
+      <article class="product">
+        <img src={product.image} alt={product.name} loading="lazy" />
+
+        <div class="product-info">
+          <p>{product.name}</p>
+          <p>{product.price} KR</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .new-drop {
+    background: white;
+    padding: 55px 6% 80px;
+  }
+
+  .new-drop h2 {
+    font-family: 'Times New Roman', Times, serif
+    font-size: 40px;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 0 40px;
+  }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12%;
+  row-gap: 40px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+  .product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .product-info {
+    margin-top: 10px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    color: black;
+  }
+
+  .product-info p {
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  @media (max-width: 700px) {
+    .new-drop {
+      padding: 40px 5%;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px 15px;
+    }
+
+    .new-drop h2 {
+      font-size: 30px;
+    }
+
+    .product-info {
+      font-size: 12px;
+    }
+  }
+</style>
