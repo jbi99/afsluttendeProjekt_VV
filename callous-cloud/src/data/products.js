@@ -1,0 +1,97 @@
+export const products = [
+  {
+    slug: "checkered-jacket",
+    name: "CHECKERED JACKET",
+    category: "jackets",
+    price: 300,
+    description: ["Checkered jacket w. hood and buttons.", "White and grey stripes.", "Size M - true to size.", "One distressed button."],
+    images: ["/imgs/checkered-jacket-1.png", "/imgs/checkered-jacket-2.png", "/imgs/checkered-jacket-3.png", "/imgs/checkered-jacket-4.png", "/imgs/checkered-jacket-5.png"],
+  },
+  {
+    slug: "checkered-dress",
+    name: "CHECKERED DRESS – SIZE S",
+    price: 250,
+    description: ["Checkered dress, grey, black and red. Brown buttons", "Size S, true to size.", "A cute vintage sleeveless dress with a grey checkered pattern and subtle red and black stripes. Features a round neckline, a slightly fitted shape and small button details on the sides. Perfect for layering over a long-sleeved top or wearing on its own."],
+    images: ["/imgs/ternetkjole.png", "/imgs/ternetkjole2.png", "/imgs/ternetkjole3.png"],
+  },
+
+  {
+    slug: "grey-cardigan",
+    name: "GREY CARDIGAN – SIZE S",
+    price: 350,
+    description: ["Size S, larger in size, fits S-M", "A lovely grey vintage cardigan with a soft, textured fabric and a relaxed fit. Features a round neckline, a single statement button and a slightly rounded hem. Easy to style over a simple top for a casual, effortless look."],
+    images: ["/imgs/graablazer.png", "/imgs/graablazer2.png", "/imgs/graablazer3.png"],
+  },
+
+  {
+    slug: "checkered-shirt",
+    name: "CHECKERED SHIRT – SIZE S",
+    price: 270,
+    description: ["Size S, larger in size, fits S-M", "A vintage checkered shirt featuring a green, navy and yellow plaid pattern. Designed with a classic collar, button-down front, two chest pockets and long sleeves."],
+    images: ["/imgs/ternetskjorte.png", "/imgs/ternetskjorte3.png", "/imgs/ternetskjorte2.png"],
+  },
+
+  {
+    slug: "purple-knit",
+    name: "PURPLE KNIT – SIZE M",
+    price: 300,
+    description: ["Size M, true to size", "Purple knitted cardigan with a round neckline, large matching buttons and two front pockets. Features subtle knitted details and a slightly cropped fit."],
+    images: ["/imgs/lillastrik.png", "/imgs/lillastrik2.png", "/imgs/lillastrik3.png"],
+  },
+  {
+    slug: "white-poncho",
+    name: "WHITE PONCHO – SIZE M",
+    price: 250,
+    description: ["Size M, true to size", "A lovely cream-white knitted poncho with a soft, cozy feel and a relaxed fit. It features a high turtleneck, a beautiful draped silhouette and delicate fringes along the edges. The neutral colour makes it easy to style with jeans, trousers or a skirt. A timeless vintage piece, perfect for layering on cooler days."],
+    images: ["/imgs/ponchohvid.png", "/imgs/hvidponcho2.png"],
+  },
+  {
+    slug: "sort-cardigan",
+    name: "BLACK CARDIGAN – SIZE L",
+    price: 150,
+    description: ["Size L, smaller in size, fits M-L", "A simple black cardigan with a relaxed, slightly asymmetrical fit. It features a rounded V-neckline, a single button at the front and three-quarter-length sleeves. The lightweight fabric makes it comfortable to wear and easy to layer over a top or dress. A versatile vintage piece that works for both casual and more dressed-up outfits."],
+    images: ["/imgs/sortcardi.png", "/imgs/sortcardi2.png"],
+  },
+  {
+    slug: "graa-strik",
+    name: "GREY KNIT – SIZE S",
+    price: 350,
+    description: ["Size S, true to size", "A beautiful dark grey knitted cardigan with lovely cable-knit details throughout. It features a round neckline, decorative buttons down the front and three-quarter-length sleeves. The textured knit gives it a classic vintage look, while the fitted shape makes it easy to style with jeans, skirts or trousers. A cozy and feminine piece that can be worn on its own or layered over a simple top."],
+    images: ["/imgs/moerkstrik.png", "/imgs/graastrik2.png"],
+  },
+  {
+    slug: "ternet-blazer",
+    name: "CHECKERED BLAZER – SIZE S",
+    price: 250,
+    description: ["Size S, true to size", "A classic vintage blazer in a beautiful grey checked pattern with subtle red details. It features a tailored silhouette, notched lapels, a single-button closure and front pockets. The structured shape gives it an elegant look, while the checked fabric adds a timeless vintage feel. Perfect for styling with jeans for a casual outfit or with tailored trousers for a more polished look."],
+    images: ["/imgs/ternetblazer.png", "/imgs/ternetblazer2.png"],
+  },
+  {
+    slug: "beige-blazer",
+    name: "BEIGE BLAZER – SIZE M",
+    price: 200,
+    description: ["Size S, smaller in size, fits S-M", "A lovely beige vintage blazer with a classic, slightly fitted silhouette. It features a V-shaped neckline, button closure at the front, long sleeves and two front pockets. The light beige colour makes it easy to style with almost anything, whether you prefer jeans or a more dressed-up look. A timeless piece that is perfect for everyday wear."],
+    images: ["/imgs/lysblazer.png", "/imgs/beigeblazer2.png"],
+  },
+  {
+    slug: "sort-strik",
+    name: "BLACK KNIT – SIZE S",
+    price: 300,
+    description: ["Size S, larger in size, fits S-M", "A beautiful black knitted sweater with a lovely wrap-style detail across the chest and shoulders. It features a V-neckline, long sleeves and a fitted shape. The textured knit adds something special to an otherwise simple black sweater. Easy to style with jeans, trousers or a skirt for a cozy and effortless vintage look."],
+    images: ["/imgs/sortstrik.png", "/imgs/sortstrik2.png"],
+  },
+  {
+    slug: "lysgraa-strik",
+    name: "LIGHT GREY KNIT – SIZE S",
+    price: 200,
+    description: ["Size S, true to size", " A cute light grey knitted sweater with a soft pastel argyle pattern in pink, cream and grey. It features a V-neckline, long sleeves and a comfortable, slightly relaxed fit. The subtle colours give it a lovely vintage feel without being too colourful. Perfect for everyday wear and easy to pair with your favourite jeans or a simple skirt."],
+    images: ["/imgs/lysgraastrik.png", "/imgs/lysgrastrik2.png"],
+  },
+  {
+    slug: "sortkort-cardigan",
+    name: "BLACK SHORT SLEEVED CARDIGAN – SIZE S",
+    price: 250,
+    description: ["Size S, smaller in size, fits S-XS", "A lovely black short-sleeved cardigan with a cute, feminine vintage look. It features a rounded collar, slightly puffed sleeves, large buttons down the front and two small front pockets. The fitted shoulders and slightly flared shape give it a beautiful silhouette. Easy to wear on its own or layered over a simple top."],
+    images: ["/imgs/sortblazerkort.png", "/imgs/sortkortcardi2.png"],
+  },
+];

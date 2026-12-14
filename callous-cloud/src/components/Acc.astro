@@ -1,0 +1,97 @@
+---
+const products = [
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/blaaternhat.png" },
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/galleri2VV.png" },
+  { name: "CHECKERED BAG - ONE SIZE", price: 200, image: "/imgs/blaaterntask.png" },
+  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/sortfrynstask.png" },
+  { name: "GREY CAP - ONE SIZE", price: 150, image: "/imgs/lilleternhat.png" },
+  { name: "BLACK AND GREY CAP - ONE SIZE", price: 150, image: "/imgs/stortblaahat.png" },
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/sortgraatern.png" },
+  { name: "FURY GLOVES - ONE SIZE", price: 200, image: "/imgs/pelshandsker.png" },
+  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 200, image: "/imgs/suedetask.png" },
+  { name: "PINK SHAWL - ONE SIZE", price: 200, image: "/imgs/pinkponcho.png" },
+  { name: "BROWN LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/lysbruntask.png" },
+  { name: "BROWN FAUX FUR HAT - ONE SIZE", price: 200, image: "/imgs/pelshat.png" },
+];
+---
+
+<section class="accessories">
+  <h1>ACCESSORIES</h1>
+
+  <div class="product-grid">
+    {products.map((product) => (
+      <article class="product">
+        <img src={product.image} alt={product.name} loading="lazy" />
+
+        <div class="product-info">
+          <p>{product.name}</p>
+          <p>{product.price} DKK</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .accessories {
+    background-color: white;
+    padding: 45px 5% 80px;
+  }
+
+  .accessories h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 0 50px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 6%;
+    row-gap: 60px;
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  .product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .product-info {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: black;
+  }
+
+  .product-info p {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px 20px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .accessories {
+      padding: 35px 5%;
+    }
+
+    .accessories h1 {
+      font-size: 30px;
+    }
+
+    .product-info {
+      font-size: 11px;
+    }
+  }
+</style>

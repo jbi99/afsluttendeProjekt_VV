@@ -19,14 +19,14 @@ const categories = [
 </section>
 
 <style>
-.categories {
-  background-color: #fbe8d2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 35px 6%;
-}
+  .categories {
+    background-color: #fbe8d2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 35px 6%;
+  }
 
   .category-links {
     display: flex;
@@ -36,27 +36,26 @@ const categories = [
   }
 
   .category-links a {
-    font-family: 'Times New Roman', Times, serif
-    font-size: clamp(40px, 5vw, 80px);
-    font-weight: 400;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 55px;
+    font-weight: 10px;
     color: #929292;
     text-decoration: none;
     transition: color 0.3s ease;
-    font-size: 60px;
   }
 
   .category-links a:hover,
   .category-links a:focus-visible {
     color: #000000;
   }
-.category-image img {
-  display: block;
-  width: 65%;
-  height: auto;
-  object-fit: cover;
-  margin-left: auto;
-  padding-right: 20px;
-}
+  .category-image img {
+    display: block;
+    width: 65%;
+    height: auto;
+    object-fit: cover;
+    margin-left: auto;
+    padding-right: 20px;
+  }
 
   @media (max-width: 700px) {
     .categories {
