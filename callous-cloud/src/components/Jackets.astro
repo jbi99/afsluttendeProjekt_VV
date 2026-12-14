@@ -1,0 +1,94 @@
+---
+const products = [
+  { name: "BLACK AND BLUE JACKET - SIZE M", price: 300, image: "/imgs/blaaternet.png" },
+  { name: "BURGUNDY JACKET - SIZE S", price: 250, image: "/imgs/burgundyjak.png" },
+  { name: "CHECKERED JACKET - SIZE S", price: 300, image: "/imgs/hvidsorttern.png" },
+  { name: "BLACK AND BLUE COAT - SIZE S", price: 375, image: "/imgs/blaafrakke.png" },
+  { name: "GREY JACKET W. FAUX FUR - SIZE S", price: 300, image: "/imgs/lysgraampels.png" },
+  { name: "BLACK AND GREY JACKET - SIZE S", price: 250, image: "/imgs/sortgraatern.png" },
+  { name: "BLACK AND RED JACKET - SIZE S", price: 350, image: "/imgs/roedpuffer.png" },
+  { name: "CHECKERED COAT - SIZE S", price: 250, image: "/imgs/blaahvidtern.png" },
+  { name: "GREY JACKET - SIZE S", price: 200, image: "/imgs/graajakke2.png" },
+];
+---
+
+<section class="jackets">
+  <h1>JACKETS</h1>
+
+  <div class="product-grid">
+    {products.map((product) => (
+      <article class="product">
+        <img src={product.image} alt={product.name} loading="lazy" />
+
+        <div class="product-info">
+          <p>{product.name}</p>
+          <p>{product.price} DKK</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .jackets {
+    background-color: white;
+    padding: 45px 5% 80px;
+  }
+
+  .jackets h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 0 50px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 6%;
+    row-gap: 60px;
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  .product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .product-info {
+    margin-top: 8px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13px;
+    color: black;
+  }
+
+  .product-info p {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px 20px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .jackets {
+      padding: 35px 5%;
+    }
+
+    .jackets h1 {
+      font-size: 30px;
+    }
+
+    .product-info {
+      font-size: 11px;
+    }
+  }
+</style>

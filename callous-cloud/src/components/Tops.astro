@@ -1,0 +1,97 @@
+---
+const products = [
+  { name: "CHECKERED DRESS - SIZE S", price: 250, image: "/imgs/ternetkjole.png" },
+  { name: "GREY CARDIGAN - SIZE S", price: 350, image: "/imgs/graablazer.png" },
+  { name: "CHECKERED SHIRT - SIZE S", price: 270, image: "/imgs/ternetskjorte.png" },
+  { name: "PURPLE KNIT - SIZE M", price: 300, image: "/imgs/lillastrik.png" },
+  { name: "WHITE PONCHO - SIZE M", price: 250, image: "/imgs/ponchohvid.png" },
+  { name: "BLACK CARDIGAN - SIZE L", price: 150, image: "/imgs/sortcardi.png" },
+  { name: "GREY KNIT CARDIGAN - SIZE S", price: 300, image: "/imgs/moerkstrik.png" },
+  { name: "CHECKERED BLAZER - SIZE S", price: 250, image: "/imgs/ternetblazer.png" },
+  { name: "BEIGE BLAZER - SIZE M", price: 200, image: "/imgs/lysblazer.png" },
+  { name: "BLACK KNIT - SIZE S", price: 300, image: "/imgs/sortstrik.png" },
+  { name: "LIGHT GREY KNIT - SIZE S", price: 200, image: "/imgs/lysgraastrik.png" },
+  { name: "BLACK SHORT SLEEVE CARDIGAN - SIZE S", price: 250, image: "/imgs/sortblazerkort.png" },
+];
+---
+
+<section class="tops">
+  <h1>TOPS</h1>
+
+  <div class="product-grid">
+    {products.map((product) => (
+      <article class="product">
+        <img src={product.image} alt={product.name} loading="lazy" />
+
+        <div class="product-info">
+          <p>{product.name}</p>
+          <p>{product.price} DKK</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .tops {
+    background-color: white;
+    padding: 45px 5% 80px;
+  }
+
+  .tops h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 38px;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 0 50px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 6%;
+    row-gap: 60px;
+    max-width: 1350px;
+    margin: 0 auto;
+  }
+
+  .product img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .product-info {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: black;
+  }
+
+  .product-info p {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px 20px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .tops {
+      padding: 35px 5%;
+    }
+
+    .tops h1 {
+      font-size: 30px;
+    }
+
+    .product-info {
+      font-size: 11px;
+    }
+  }
+</style>

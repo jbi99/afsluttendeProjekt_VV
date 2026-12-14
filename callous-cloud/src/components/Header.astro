@@ -4,7 +4,7 @@
   </a>
 
   <nav aria-label="Hovednavigation">
-    <a href="/shop">Shop</a>
+    <a href="/#shop">Shop</a>
     <a href="/about">About</a>
     <a href="/info">Info</a>
     <a href="/cart">Cart</a>
@@ -46,6 +46,10 @@
 
   nav a:hover {
     color: #888;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
   }
 
   @media (max-width: 650px) {

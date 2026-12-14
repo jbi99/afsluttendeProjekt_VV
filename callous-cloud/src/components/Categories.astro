@@ -1,12 +1,12 @@
 ---
 const categories = [
-  { name: "TOPS", href: "/shop?category=tops" },
-  { name: "JACKETS", href: "/shop?category=jackets" },
-  { name: "ACCESSORIES", href: "/shop?category=accessories" },
+  { name: "TOPS", href: "/tops" },
+  { name: "JACKETS", href: "/jackets" },
+  { name: "ACCESSORIES", href: "/acc" },
 ];
 ---
 
-<section class="categories">
+<section id="shop" class="categories">
   <nav class="category-links" aria-label="Produktkategorier">
     {categories.map((category) => (
       <a href={category.href}>{category.name}</a>
@@ -19,14 +19,14 @@ const categories = [
 </section>
 
 <style>
-  .categories {
-    background-color: #fbe8d2;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 50px;
-    padding: 50px 6%;
-  }
+.categories {
+  background-color: #fbe8d2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 35px 6%;
+}
 
   .category-links {
     display: flex;
@@ -49,14 +49,14 @@ const categories = [
   .category-links a:focus-visible {
     color: #000000;
   }
-
-  .category-image img {
-    display: block;
-    width: 85%;
-    height: auto;
-    object-fit: cover;
-    margin-left: auto;
-  }
+.category-image img {
+  display: block;
+  width: 65%;
+  height: auto;
+  object-fit: cover;
+  margin-left: auto;
+  padding-right: 20px;
+}
 
   @media (max-width: 700px) {
     .categories {
