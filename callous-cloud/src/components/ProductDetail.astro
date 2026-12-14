@@ -2,9 +2,8 @@
 const { product } = Astro.props;
 ---
 
-<a href="/tops" class="back-button">
-  BACK TO TOPS
-</a>
+<a href={product.category === "jackets" ? "/jackets" : "/tops"}>BACK TO {product.category === "jackets" ? "JACKETS" : "TOPS"}</a>
+
 <section class="product-detail">
   <div class="product-images">
     {product.images.map((image: string) => (
@@ -77,7 +76,7 @@ const { product } = Astro.props;
     display: inline-block;
     margin: 20px 0 20px 5%;
     color: #999;
-    font-family: 'Times New Roman', Times, serif
+    font-family: "Times New Roman", Times, serif;
 
     font-size: 16px;
     text-decoration: none;
@@ -85,6 +84,15 @@ const { product } = Astro.props;
 
   .back-button:hover {
     color: #333;
+  }
+  a {
+    color: #999;
+    text-decoration: none;
+    padding-left: 50px;
+  }
+
+  a:hover {
+    color: #000;
   }
 
   @media (max-width: 700px) {

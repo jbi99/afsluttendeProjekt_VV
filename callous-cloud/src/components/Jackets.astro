@@ -1,14 +1,14 @@
 ---
 const products = [
-  { name: "BLACK AND BLUE JACKET - SIZE M", price: 300, image: "/imgs/blaaternet.png" },
-  { name: "BURGUNDY JACKET - SIZE S", price: 250, image: "/imgs/burgundyjak.png" },
-  { name: "CHECKERED JACKET - SIZE S", price: 300, image: "/imgs/hvidsorttern.png", slug: "checkered-dress" },
-  { name: "BLACK AND BLUE COAT - SIZE S", price: 375, image: "/imgs/blaafrakke.png" },
-  { name: "GREY JACKET W. FAUX FUR - SIZE S", price: 300, image: "/imgs/lysgraampels.png" },
-  { name: "BLACK AND GREY JACKET - SIZE S", price: 250, image: "/imgs/sortgraatern.png" },
-  { name: "BLACK AND RED JACKET - SIZE S", price: 350, image: "/imgs/roedpuffer.png" },
-  { name: "CHECKERED COAT - SIZE S", price: 250, image: "/imgs/blaahvidtern.png" },
-  { name: "GREY JACKET - SIZE S", price: 200, image: "/imgs/graajakke2.png" },
+  { name: "BLACK AND BLUE JACKET - SIZE M", price: 300, image: "/imgs/blaaternet.png", slug: "blackandblue-jacket" },
+  { name: "BURGUNDY JACKET - SIZE S", price: 250, image: "/imgs/burgundyjak.png", slug: "burgundy-jacket" },
+  { name: "CHECKERED JACKET - SIZE S", price: 300, image: "/imgs/hvidsorttern.png", slug: "checkered-jacket" },
+  { name: "BLACK AND BLUE COAT - SIZE S", price: 375, image: "/imgs/blaafrakke.png", slug: "blackandblue-coat" },
+  { name: "GREY JACKET W. FAUX FUR - SIZE S", price: 300, image: "/imgs/lysgraampels.png", slug: "greyfur-jacket" },
+  { name: "BLACK AND GREY JACKET - SIZE S", price: 250, image: "/imgs/sortgraatern.png", slug: "blackandgrey-jacket" },
+  { name: "BLACK AND RED JACKET - SIZE S", price: 350, image: "/imgs/roedpuffer.png", slug: "blackandred-jacket" },
+  { name: "CHECKERED COAT - SIZE S", price: 250, image: "/imgs/blaahvidtern.png", slug: "checkered-coat" },
+  { name: "GREY JACKET - SIZE S", price: 200, image: "/imgs/graajakke2.png", slug: "grey-jacket" },
 ];
 ---
 
@@ -18,7 +18,9 @@ const products = [
   <div class="product-grid">
     {products.map((product) => (
       <article class="product">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <a href={`/product/${product.slug}`}>
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </a>
 
         <div class="product-info">
           <p>{product.name}</p>
