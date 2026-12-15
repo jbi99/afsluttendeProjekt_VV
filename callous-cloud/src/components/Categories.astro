@@ -1,20 +1,22 @@
 ---
 const categories = [
-  { name: "TOPS", href: "/tops" },
-  { name: "JACKETS", href: "/jackets" },
-  { name: "ACCESSORIES", href: "/acc" },
+  { name: "TOPS", href: "/tops", image: "/imgs/lysgraastrik.png" },
+  { name: "JACKETS", href: "/jackets", image: "/imgs/hvidsorttern.png" },
+  { name: "ACCESSORIES", href: "/acc", image: "/imgs/galleri2VV.png" },
 ];
 ---
 
 <section id="shop" class="categories">
   <nav class="category-links" aria-label="Produktkategorier">
     {categories.map((category) => (
-      <a href={category.href}>{category.name}</a>
+      <a href={category.href} data-image={category.image}>
+        {category.name}
+      </a>
     ))}
   </nav>
 
   <div class="category-image">
-    <img src="/imgs/categoriesVV.png" alt="Vintage jakke fra Viggas Vintage" />
+    <img id="category-preview" src="/imgs/categoriesVV.png" alt="Vintage tøj fra Viggas Vintage" />
   </div>
 </section>
 
@@ -55,6 +57,7 @@ const categories = [
     object-fit: cover;
     margin-left: auto;
     padding-right: 20px;
+    transition: opacity 0.2s ease;
   }
 
   @media (max-width: 700px) {
@@ -73,3 +76,33 @@ const categories = [
     }
   }
 </style>
+<script>
+  const image = document.querySelector<HTMLImageElement>("#category-preview");
+  const links = document.querySelectorAll<HTMLAnchorElement>(".category-links a");
+
+  let timer: ReturnType<typeof setTimeout>;
+
+  function changeImage(src: string) {
+    if (!image) return;
+
+    clearTimeout(timer);
+    image.style.opacity = "0";
+
+    timer = setTimeout(() => {
+      image.src = src;
+      image.style.opacity = "1";
+    }, 200);
+  }
+
+  links.forEach((link) => {
+    link.addEventListener("mouseenter", () => {
+      if (link.dataset.image) {
+        changeImage(link.dataset.image);
+      }
+    });
+
+    link.addEventListener("mouseleave", () => {
+      changeImage("/imgs/categoriesVV.png");
+    });
+  });
+</script>

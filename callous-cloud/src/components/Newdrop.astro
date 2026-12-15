@@ -4,31 +4,37 @@ const products = [
     name: "KNIT - PURPLE W BUTTONS",
     price: 350,
     image: "/imgs/lillastrik.png",
+    slug: "purple-knit",
   },
   {
     name: "JACKET - GREY W BUTTON",
     price: 400,
     image: "/imgs/graajakke.png",
+    slug: "grey-cardigan",
   },
   {
     name: "PONCHO - WHITE W FRINGES",
     price: 300,
     image: "/imgs/ponchohvid.png",
+    slug: "white-poncho",
   },
   {
     name: "JACKET - GREY W BUTTONS",
     price: 450,
     image: "/imgs/graablazer.png",
+    slug: "grey-cardigan",
   },
   {
     name: "CARDIGAN - BLACK W BUTTON",
     price: 200,
     image: "/imgs/sortcardi.png",
+    slug: "sort-cardigan",
   },
   {
     name: "JEANS - BLUE DENIM WASH",
     price: 300,
     image: "/imgs/jeans.png",
+    slug: "blue-jeans",
   },
 ];
 ---
@@ -39,7 +45,9 @@ const products = [
   <div class="product-grid">
     {products.map((product) => (
       <article class="product">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <a href={`/product/${product.slug}`}>
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </a>
 
         <div class="product-info">
           <p>{product.name}</p>

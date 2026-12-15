@@ -1,17 +1,17 @@
 ---
 const products = [
-  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/blaaternhat.png" },
-  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/galleri2VV.png" },
-  { name: "CHECKERED BAG - ONE SIZE", price: 200, image: "/imgs/blaaterntask.png" },
-  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/sortfrynstask.png" },
-  { name: "GREY CAP - ONE SIZE", price: 150, image: "/imgs/lilleternhat.png" },
-  { name: "BLACK AND GREY CAP - ONE SIZE", price: 150, image: "/imgs/stortblaahat.png" },
-  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/sortgraatern.png" },
-  { name: "FURY GLOVES - ONE SIZE", price: 200, image: "/imgs/pelshandsker.png" },
-  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 200, image: "/imgs/suedetask.png" },
-  { name: "PINK SHAWL - ONE SIZE", price: 200, image: "/imgs/pinkponcho.png" },
-  { name: "BROWN LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/lysbruntask.png" },
-  { name: "BROWN FAUX FUR HAT - ONE SIZE", price: 200, image: "/imgs/pelshat.png" },
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/blaaternhat.png", slug: "blaatern-hat" },
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/galleri2VV.png", slug: "galleri2-vv" },
+  { name: "CHECKERED BAG - ONE SIZE", price: 200, image: "/imgs/blaaterntask.png", slug: "blaatern_task" },
+  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/sortfrynstask.png", slug: "sortfryns_task" },
+  { name: "GREY CAP - ONE SIZE", price: 150, image: "/imgs/graaternhat.png", slug: "graatern_hat" },
+  { name: "BLACK AND GREY CAP - ONE SIZE", price: 150, image: "/imgs/stortblaahat.png", slug: "sortblaa_hat" },
+  { name: "CHECKERED CAP - ONE SIZE", price: 150, image: "/imgs/lilleternhat.png", slug: "lilletern_hat" },
+  { name: "FURY GLOVES - ONE SIZE", price: 200, image: "/imgs/pelshandsker.png", slug: "pels_handsker" },
+  { name: "BLACK LEATHER BAG W. FRINGE - ONE SIZE", price: 200, image: "/imgs/suedetask.png", slug: "suede_task" },
+  { name: "PINK SHAWL - ONE SIZE", price: 200, image: "/imgs/pinkponcho.png", slug: "pink_poncho" },
+  { name: "BROWN LEATHER BAG W. FRINGE - ONE SIZE", price: 150, image: "/imgs/lysbruntask.png", slug: "lysbrun_task" },
+  { name: "BROWN FAUX FUR HAT - ONE SIZE", price: 200, image: "/imgs/pelshat.png", slug: "pels_hat" },
 ];
 ---
 
@@ -20,14 +20,14 @@ const products = [
 
   <div class="product-grid">
     {products.map((product) => (
-      <article class="product">
+      <a href={`/product/${product.slug}`} class="product">
         <img src={product.image} alt={product.name} loading="lazy" />
 
         <div class="product-info">
           <p>{product.name}</p>
           <p>{product.price} DKK</p>
         </div>
-      </article>
+      </a>
     ))}
   </div>
 </section>
@@ -54,6 +54,10 @@ const products = [
     max-width: 1350px;
     margin: 0 auto;
   }
+  a {
+    text-decoration: none;
+    color: black;
+  }
 
   .product img {
     display: block;
@@ -64,14 +68,16 @@ const products = [
 
   .product-info {
     margin-top: 8px;
-    font-family: Georgia, serif;
+    font-family: "Times New Roman", Times, serif;
     font-size: 13px;
     color: black;
+    text-decoration: none;
   }
 
   .product-info p {
     margin: 0;
     line-height: 1.2;
+    text-decoration: none;
   }
 
   @media (max-width: 900px) {

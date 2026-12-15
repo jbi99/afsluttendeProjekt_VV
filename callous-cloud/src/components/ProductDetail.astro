@@ -2,8 +2,9 @@
 const { product } = Astro.props;
 ---
 
-<a href={product.category === "jackets" ? "/jackets" : "/tops"}>BACK TO {product.category === "jackets" ? "JACKETS" : "TOPS"}</a>
-
+<a href={product.category === "jackets" ? "/jackets" : product.category === "acc" ? "/acc" : "/tops"} class="back-button">
+  {product.category === "jackets" ? "BACK TO JACKETS" : product.category === "acc" ? "BACK TO ACCESSORIES" : "BACK TO TOPS"}
+</a>
 <section class="product-detail">
   <div class="product-images">
     {product.images.map((image: string) => (
@@ -14,17 +15,41 @@ const { product } = Astro.props;
   <div class="product-information">
     <h1>{product.name}</h1>
 
-    <div class="description">
-      {product.description.map((line: string) => (
-        <p>{line}</p>
-      ))}
-    </div>
+    <div class="description">{Array.isArray(product.description) ? product.description.map((line: string) => <p>{line}</p>) : <p>{product.description}</p>}</div>
 
     <p class="price">{product.price} DKK</p>
+    <button class="add-to-cart" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M15 21H4V7H20V14" />
+        <path d="M8 7V5a4 4 0 0 1 8 0v2" />
+        <path d="M19 16v8M15 20h8" />
+      </svg>
+      ADD TO CART
+    </button>
   </div>
 </section>
 
 <style>
+  .add-to-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 80%;
+    padding: 14px;
+    margin-top: 30px;
+    background-color: black;
+    color: white;
+    border: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .add-to-cart:hover {
+    background-color: #444;
+  }
   .product-detail {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -74,10 +99,10 @@ const { product } = Astro.props;
 
   .back-button {
     display: inline-block;
-    margin: 20px 0 20px 5%;
+    margin: 20px 0 20px 35px;
     color: #999;
     font-family: "Times New Roman", Times, serif;
-
+    margin-left: 0;
     font-size: 16px;
     text-decoration: none;
   }
