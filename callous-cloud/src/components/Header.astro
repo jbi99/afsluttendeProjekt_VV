@@ -1,15 +1,27 @@
+---
+import Cart from "./Cart.astro";
+---
+
 <header class="header">
   <a href="/" class="logo">
     VIGGAS VINTAGE
   </a>
 
-  <nav aria-label="Hovednavigation">
+  <button class="burger-menu" aria-label="Åbn menu" aria-expanded="false" aria-controls="navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav id="navigation" aria-label="Hovednavigation">
     <a href="/#shop">Shop</a>
     <a href="/about">About</a>
-    <a href="/cart">Cart</a>
+    <a href="/cart" id="open-cart">
+      Cart
+    </a>
   </nav>
 </header>
-
+<Cart />
 <style>
   .header {
     width: 100%;
@@ -51,18 +63,90 @@
     scroll-behavior: smooth;
   }
 
+  .burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+  }
+
+  .burger-menu span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: black;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
   @media (max-width: 650px) {
     .header {
-      flex-direction: column;
-      gap: 20px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 15px;
     }
 
     .logo {
-      font-size: 26px;
+      font-size: 22px;
+    }
+
+    .burger-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     nav {
-      gap: 18px;
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      gap: 25px;
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    nav a {
+      font-size: 22px;
+    }
+
+    .burger-menu.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger-menu.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
   }
 </style>
+<script>
+  const burger = document.querySelector(".burger-menu");
+  const nav = document.querySelector("#navigation");
+
+  burger?.addEventListener("click", () => {
+    const isOpen = nav?.classList.toggle("open");
+
+    burger.classList.toggle("active", isOpen);
+    burger.setAttribute("aria-expanded", String(isOpen));
+    burger.setAttribute("aria-label", isOpen ? "Luk menu" : "Åbn menu");
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      burger?.classList.remove("active");
+      burger?.setAttribute("aria-expanded", "false");
+      burger?.setAttribute("aria-label", "Åbn menu");
+    });
+  });
+</script>

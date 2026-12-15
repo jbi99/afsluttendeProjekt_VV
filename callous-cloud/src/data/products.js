@@ -173,7 +173,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Vintage checkered cap in muted green, grey and brown tones. Features a rounded shape and a short brim, adding a classic vintage touch to any everyday outfit.",
-    images: ["/imgs/blaaternhat.png"],
+    images: ["/imgs/blaaternhat.png", "/imgs/foerstecap2.png", "/imgs/foerstecap4.png"],
   },
   {
     slug: "galleri2-vv",
@@ -181,7 +181,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Dark grey checkered cap with a textured finish and a rounded silhouette. A timeless accessory that pairs beautifully with oversized jackets and casual everyday outfits.",
-    images: ["/imgs/galleri2VV.png"],
+    images: ["/imgs/galleri2VV.png", "/imgs/andencap2.png", "/imgs/andencap3.png"],
   },
   {
     slug: "blaatern_task",
@@ -189,7 +189,7 @@ export const products = [
     price: 200,
     category: "acc",
     description: "Vintage checkered handbag in dark blue, black and cream tones. Features a textured fabric, matching handles and a rectangular shape. A charming accessory for everyday use.",
-    images: ["/imgs/blaaterntask.png"],
+    images: ["/imgs/blaaterntask.png", "/imgs/ternettask2.png", "/imgs/ternettask3.png"],
   },
   {
     slug: "sortfryns_task",
@@ -197,7 +197,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Black vintage leather bag with long handles and decorative fringe details. Features a classic shape with a slightly bohemian expression, perfect for both casual and dressed-up outfits.",
-    images: ["/imgs/sortfrynstask.png"],
+    images: ["/imgs/sortfrynstask.png", "/imgs/frynstask2.png", "/imgs/frynstask3.png"],
   },
   {
     slug: "graatern_hat",
@@ -205,7 +205,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Grey vintage cap with a finely textured pattern and a decorative buckle on the side. The rounded shape and short brim create a timeless and feminine vintage look.",
-    images: ["/imgs/graaternhat.png"],
+    images: ["/imgs/galleri1VV.png", "/imgs/graahat2.png", "/imgs/graaternhat.png"],
   },
   {
     slug: "sortblaa_hat",
@@ -213,7 +213,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Dark vintage cap with a subtle grey checkered pattern and a rounded silhouette. Features a short brim and understated details, making it easy to style with your everyday wardrobe.",
-    images: ["/imgs/stortblaahat.png"],
+    images: ["/imgs/stortblaahat.png", "/imgs/tredjecap2.png"],
   },
   {
     slug: "lilletern_hat",
@@ -221,7 +221,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Vintage cap featuring a small black and grey checkered pattern. Designed with a structured shape and a curved brim, giving it a classic yet casual expression.",
-    images: ["/imgs/lilleternhat.png"],
+    images: ["/imgs/lilleternhat.png", "/imgs/fjerdecap2.png"],
   },
   {
     slug: "pels_handsker",
@@ -229,7 +229,7 @@ export const products = [
     price: 200,
     category: "acc",
     description: "Black vintage gloves with fluffy grey fur-like details around the cuffs. Features a contrasting texture and a cosy winter look, perfect for adding character to colder days.",
-    images: ["/imgs/pelshandsker.png"],
+    images: ["/imgs/pelshandsker.png", "/imgs/pelshandske2.png"],
   },
   {
     slug: "suede_task",
@@ -237,7 +237,7 @@ export const products = [
     price: 200,
     category: "acc",
     description: "Black vintage shoulder bag with a suede-like finish and long fringe details along the sides. The simple rectangular shape combined with the fringes creates a relaxed, bohemian look.",
-    images: ["/imgs/suedetask.png"],
+    images: ["/imgs/suedetask.png", "/imgs/suedefringe2.png"],
   },
   {
     slug: "pink_poncho",
@@ -245,7 +245,7 @@ export const products = [
     price: 200,
     category: "acc",
     description: "Vintage pink shawl with a subtle checkered pattern and decorative fringes along the edges. Features a loose, flowing silhouette, perfect for layering and adding a touch of colour to your outfit.",
-    images: ["/imgs/pinkponcho.png"],
+    images: ["/imgs/pinkponcho.png", "/imgs/pinkponcho2.png"],
   },
   {
     slug: "lysbrun_task",
@@ -253,7 +253,7 @@ export const products = [
     price: 150,
     category: "acc",
     description: "Brown vintage leather shoulder bag with long fringe details and gold-toned hardware. Features a spacious silhouette and warm brown tones, creating a timeless bohemian expression.",
-    images: ["/imgs/lysbruntask.png"],
+    images: ["/imgs/lysbruntask.png", "/imgs/brunfryns2.png"],
   },
   {
     slug: "pels_hat",
@@ -261,6 +261,6 @@ export const products = [
     price: 200,
     category: "acc",
     description: "Brown vintage hat with a rounded crown and a wide faux fur trim. The rich brown tones and contrasting textures create a cosy and distinctive vintage winter look.",
-    images: ["/imgs/pelshat.png"],
+    images: ["/imgs/pelshat.png", "/imgs/pelshat2.png"],
   },
 ];
