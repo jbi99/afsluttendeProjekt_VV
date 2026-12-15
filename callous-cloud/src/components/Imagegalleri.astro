@@ -4,16 +4,49 @@ const rightImage = "/imgs/galleri2VV.png";
 ---
 
 <section class="image-gallery" aria-label="Vintage accessories">
-  <div class="gallery-left">
+  <a href="/acc" class="gallery-left">
     <img src={leftImage} alt="Model med vintage kasket" loading="lazy" />
-  </div>
+  </a>
 
-  <div class="gallery-right">
+  <a href="/acc" class="gallery-right">
     <img src={rightImage} alt="Ternet vintage kasket" loading="lazy" />
-  </div>
+    <span class="hover-text">CHECKERED CAP - 150 DKK</span>
+  </a>
 </section>
 
 <style>
+  .gallery-right {
+    position: relative;
+  }
+
+  .hover-text {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding-top: 12px;
+    text-align: center;
+    font-size: 10px;
+    color: #000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  .gallery-right:hover .hover-text,
+  .gallery-right:focus-visible .hover-text {
+    opacity: 1;
+  }
+  .gallery-left img,
+  .gallery-right img {
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+  }
+
+  .gallery-left:hover img,
+  .gallery-right:hover img {
+    opacity: 0.75;
+  }
   .image-gallery {
     display: grid;
     grid-template-columns: 1fr 1fr;
