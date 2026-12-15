@@ -1,0 +1,38 @@
+---
+const images = [
+  { src: "/imgs/about1.png", alt: "Vintage pink jacket" },
+  { src: "/imgs/about2.png", alt: "Vintage knitted cardigan" },
+  { src: "/imgs/about3.png", alt: "Vintage checkered jacket" },
+];
+---
+
+<section class="about-gallery">
+  {images.map((image) => (
+    <img src={image.src} alt={image.alt} loading="lazy" />
+  ))}
+</section>
+
+<style>
+  .about-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4.5%;
+    padding: 60px 5% 100px;
+    background-color: white;
+  }
+
+  .about-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 7 / 10;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .about-gallery {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 30px 6% 50px;
+    }
+  }
+</style>
