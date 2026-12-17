@@ -1,5 +1,5 @@
 ---
-import Header from "../components/Header.astro";
+import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import IntroText from "../components/Introtekst.astro";
 import Categories from "../components/Categories.astro";
@@ -9,12 +9,11 @@ import Footer from "../components/Footer.astro";
 ---
 
 <meta charset="UTF-8" />
-<Header />
-<main>
+<Layout>
   <Hero />
   <IntroText />
   <Categories />
   <ImageGallery />
   <NewDrop />
-</main>
-<Footer />
+  <Footer />
+</Layout>
