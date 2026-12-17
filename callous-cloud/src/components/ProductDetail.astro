@@ -18,7 +18,16 @@ const { product } = Astro.props;
     <div class="description">{Array.isArray(product.description) ? product.description.map((line: string) => <p>{line}</p>) : <p>{product.description}</p>}</div>
 
     <p class="price">{product.price} DKK</p>
-    <button class="add-to-cart" type="button">
+    <button
+      class="add-to-cart"
+      type="button"
+      data-product={JSON.stringify({
+        id: product.slug || product.name,
+        name: product.name,
+        price: product.price,
+        image: product.images[0],
+      })}
+    >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <path d="M15 21H4V7H20V14" />
         <path d="M8 7V5a4 4 0 0 1 8 0v2" />
@@ -28,6 +37,24 @@ const { product } = Astro.props;
     </button>
   </div>
 </section>
+<script>
+  const button = document.querySelector(".add-to-cart");
+
+  button?.addEventListener("click", () => {
+    const product = JSON.parse(button.getAttribute("data-product") || "{}");
+
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    const exists = cart.some((item: { id: string }) => item.id === product.id);
+
+    if (!exists) {
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    window.dispatchEvent(new Event("cart-updated"));
+  });
+</script>
 
 <style>
   .add-to-cart {

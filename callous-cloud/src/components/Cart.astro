@@ -4,9 +4,13 @@
   </button>
 
   <div class="cart-content">
-    <h2>Din indkøbskurv er tom</h2>
+    <h2 id="cart-title">Din indkøbskurv er tom</h2>
 
-    <a href="/" class="continue-shopping">
+    <div id="cart-items"></div>
+
+    <p id="cart-total"></p>
+
+    <a href="/#shop" class="continue-shopping">
       FORTSÆT MED AT HANDLE
     </a>
   </div>
@@ -28,6 +32,7 @@
     box-sizing: border-box;
     border: none;
     background: white;
+    overflow-y: auto;
   }
 
   .cart-drawer[open] {
@@ -35,6 +40,11 @@
     align-items: center;
     justify-content: center;
     animation: slide-in 0.3s ease;
+  }
+
+  .cart-drawer.has-items[open] {
+    align-items: flex-start;
+    padding-top: 70px;
   }
 
   .cart-drawer::backdrop {
@@ -52,15 +62,20 @@
     color: black;
     cursor: pointer;
   }
+
   .close-cart:focus {
     outline: none;
     box-shadow: none;
   }
 
+  .close-cart:focus-visible {
+    outline: none;
+  }
+
   .cart-content {
     width: 100%;
     text-align: center;
-    font-family: Arial, sans-serif;
+    font-family: "Times New Roman", Times, serif;
   }
 
   .cart-content h2 {
@@ -78,6 +93,52 @@
     text-decoration: none;
   }
 
+  :global(.cart-item) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+
+  :global(.cart-item img) {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+  }
+
+  :global(.cart-item-info) {
+    flex: 1;
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  :global(.cart-item-info h3) {
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0 0 10px;
+  }
+
+  :global(.remove-item) {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #777;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  #cart-total {
+    font-size: 18px;
+    margin: 25px 0;
+    text-align: right;
+  }
+
+  #cart-total:empty {
+    display: none;
+  }
+
   @keyframes slide-in {
     from {
       transform: translateX(100%);
@@ -90,16 +151,100 @@
 </style>
 
 <script>
+  type CartProduct = {
+    id: string;
+    name: string;
+    price: number | string;
+    image: string;
+  };
+
   const cart = document.querySelector<HTMLDialogElement>("#cart-drawer");
   const openCart = document.querySelector("#open-cart");
   const closeCart = document.querySelector(".close-cart");
+  const cartItems = document.querySelector("#cart-items");
+  const cartTitle = document.querySelector("#cart-title");
+  const cartTotal = document.querySelector("#cart-total");
+
+  function getCart(): CartProduct[] {
+    return JSON.parse(localStorage.getItem("cart") || "[]");
+  }
+
+  function renderCart() {
+    const products = getCart();
+
+    if (!cartItems || !cartTitle || !cartTotal) return;
+
+    cartItems.replaceChildren();
+
+    cart?.classList.toggle("has-items", products.length > 0);
+
+    if (products.length === 0) {
+      cartTitle.textContent = "Din indkøbskurv er tom";
+      cartTotal.textContent = "";
+      return;
+    }
+
+    cartTitle.textContent = "Din indkøbskurv";
+
+    products.forEach((product) => {
+      const item = document.createElement("div");
+      item.className = "cart-item";
+
+      const image = document.createElement("img");
+      image.src = product.image;
+      image.alt = product.name;
+
+      const info = document.createElement("div");
+      info.className = "cart-item-info";
+
+      const name = document.createElement("h3");
+      name.textContent = product.name;
+
+      const price = document.createElement("p");
+      price.textContent = `${product.price} DKK`;
+
+      const remove = document.createElement("button");
+      remove.className = "remove-item";
+      remove.textContent = "Fjern";
+
+      remove.addEventListener("click", () => {
+        const updatedCart = getCart().filter((item) => item.id !== product.id);
+
+        localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+        renderCart();
+      });
+
+      info.append(name, price, remove);
+      item.append(image, info);
+      cartItems.append(item);
+    });
+
+    const total = products.reduce((sum, product) => sum + Number(product.price), 0);
+
+    cartTotal.textContent = `I alt: ${total} DKK`;
+  }
 
   openCart?.addEventListener("click", (event) => {
     event.preventDefault();
-    cart?.showModal();
+    renderCart();
+
+    if (cart && !cart.open) {
+      cart.showModal();
+    }
   });
 
   closeCart?.addEventListener("click", () => {
     cart?.close();
   });
+
+  window.addEventListener("cart-updated", () => {
+    renderCart();
+
+    if (cart && !cart.open) {
+      cart.showModal();
+    }
+  });
+
+  renderCart();
 </script>
